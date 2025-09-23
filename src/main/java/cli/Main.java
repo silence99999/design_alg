@@ -2,7 +2,7 @@ package cli;
 
 import algo.sort.MergeSort;
 import algo.sort.QuickSort;
-import algo.sort.Select;
+import algo.select.Select;
 import algo.geom.ClosestPair;
 import algo.geom.Point;
 
