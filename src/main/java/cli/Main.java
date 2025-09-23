@@ -16,21 +16,23 @@ public class Main {
             System.out.println("Usage: java -jar design_alg.jar --algo [mergesort|quicksort|select|closest]");
             return;
         }
-
+        QuickSort qs = new QuickSort();
         String algo = args[1];
         int[] arr = {5, 3, 8, 2, 7, 1, 6, 4};
-
         long start = System.nanoTime();
         switch (algo) {
-            case "mergesort" -> MergeSort.sort(arr);
-            case "quicksort" -> QuickSort.sort(arr);
-            case "select" -> {
-                int k = 3; // example k
+            case "mergesort":
+                MergeSort.sort(arr);
+                break;
+            case "quicksort":
+                qs.sort(arr);
+                break;
+            case "select":
+                int k = 3;
                 int kth = Select.select(arr, k);
                 System.out.println("Selected " + k + "-th smallest: " + kth);
-            }
-            case "closest" -> {
-
+                break;
+            case "closest":
                 Point[] points = {
                         new Point(0, 0),
                         new Point(1, 5),
@@ -39,15 +41,14 @@ public class Main {
                 };
                 double dist = ClosestPair.closest(points);
                 System.out.println("Closest distance = " + dist);
-            }
-            default -> {
+                break;
+            default:
                 System.out.println("Unknown algorithm: " + algo);
                 return;
-            }
         }
+
         long end = System.nanoTime();
 
-        // Emit CSV
         try (FileWriter writer = new FileWriter("results.csv", true)) {
             writer.write(algo + "," + (end - start) / 1e6 + "ms," + Arrays.toString(arr) + "\n");
         }

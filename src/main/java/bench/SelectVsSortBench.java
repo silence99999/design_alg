@@ -37,7 +37,8 @@ public class SelectVsSortBench {
     @Benchmark
     public int[] testQuickSort() {
         int[] arr = Arrays.copyOf(copy, copy.length);
-        QuickSort.sort(arr);
+        QuickSort qs = new QuickSort();
+        qs.sort(arr);
         return arr;
     }
 
